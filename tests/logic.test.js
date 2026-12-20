@@ -235,3 +235,97 @@ test('normalizeState round-trips a normal export unchanged in substance', () => 
   assert.deepEqual(normalizeState(null).state.batches, []);
   assert.deepEqual(normalizeState('junk').state.waste, []);
 });
+
+/* ---------- Bilingual (EN/FA) coverage ---------- */
+const {
+  STRINGS, SUPPORTED_LANGS, detectLang, translate, formatCount, formatPercent,
+  formatDateDisplay, parseLocalizedNumber, daysText
+} = require('../app.js');
+
+test('i18n: both languages define identical keys and placeholders', () => {
+  assert.deepEqual(SUPPORTED_LANGS, ['en', 'fa']);
+  const enKeys = Object.keys(STRINGS.en).sort();
+  assert.deepEqual(Object.keys(STRINGS.fa).sort(), enKeys);
+  const placeholders = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
+  for (const key of enKeys) {
+    assert.ok(STRINGS.en[key].trim(), 'en.' + key + ' non-empty');
+    assert.ok(STRINGS.fa[key].trim(), 'fa.' + key + ' non-empty');
+    assert.deepEqual(placeholders(STRINGS.fa[key]), placeholders(STRINGS.en[key]),
+      key + ' placeholders match across languages');
+  }
+});
+
+test('i18n: no English left in Persian strings except ExpiryGuard and FEFO', () => {
+  for (const [key, value] of Object.entries(STRINGS.fa)) {
+    const stripped = value
+      .replace(/ExpiryGuard/g, '').replace(/FEFO/g, '')
+      .replace(/\{\w+\}/g, '')        // placeholders are filled at runtime
+      .replace(/<\/?[a-z]+>/g, '');   // markup in the lede
+    assert.doesNotMatch(stripped, /[A-Za-z]/, 'fa.' + key + ' contains Latin letters: ' + value);
+    assert.doesNotMatch(stripped, /[0-9]/, 'fa.' + key + ' contains Latin digits: ' + value);
+  }
+  assert.match(STRINGS.fa.labelExpired, /نفروشید/);
+  assert.match(STRINGS.fa.checklistIntro, /نفروشید/);
+  assert.match(STRINGS.fa.suggestExpired, /نفروشید/);
+});
+
+test('i18n: language detection — saved choice wins, fa browser starts Persian', () => {
+  assert.equal(detectLang('fa', 'en-US'), 'fa');
+  assert.equal(detectLang('en', 'fa-IR'), 'en');
+  assert.equal(detectLang(null, 'fa-IR'), 'fa');
+  assert.equal(detectLang(null, 'fa'), 'fa');
+  assert.equal(detectLang(undefined, 'en-GB'), 'en');
+  assert.equal(detectLang('junk', 'de-DE'), 'en');
+  assert.equal(detectLang(null, null), 'en');
+});
+
+test('i18n: Persian display numbers, percent, money and Jalali dates', () => {
+  assert.equal(formatCount(1234, 'fa'), '۱٬۲۳۴');
+  assert.equal(formatQty(2.5, 'fa'), '۲٫۵');
+  assert.equal(formatQty(24), '24'); // English unchanged
+  assert.equal(formatPercent(50, 'fa'), '۵۰٪');
+  assert.equal(formatPercent(50, 'en'), '50%');
+  assert.equal(formatMoney(1.49, 'تومان', 'fa'), '۱٫۴۹ تومان');
+  assert.equal(formatMoney(1.49, '$'), '$1.49'); // English unchanged
+  const faDate = formatDateDisplay('2026-12-20', 'fa');
+  assert.match(faDate, /آذر/); // Jalali month name
+  assert.doesNotMatch(faDate, /[0-9A-Za-z]/);
+  assert.equal(formatDateDisplay('2026-12-20', 'en'), '2026-12-20');
+  assert.equal(formatDateDisplay('junk', 'fa'), 'junk');
+});
+
+test('i18n: band labels, days text and discount notes in Persian', () => {
+  assert.equal(bandLabel('expired', 'fa'), 'منقضی‌شده');
+  assert.equal(bandLabel('ok', 'fa'), 'سالم (بیش از ۷ روز)');
+  assert.equal(bandLabel(null, 'fa'), 'بدون تاریخ انقضا');
+  assert.equal(bandLabel('expired'), 'Expired'); // default stays English
+  assert.equal(daysText(0, 'fa'), 'امروز منقضی می‌شود');
+  assert.equal(daysText(3, 'fa'), '۳ روز مانده');
+  assert.equal(daysText(-2, 'fa'), '۲ روز پیش');
+  assert.equal(daysText(1, 'en'), '1 day left');
+  assert.match(discountSuggestion(-1, null, 'fa').note, /نفروشید/);
+  assert.match(discountSuggestion(0, null, 'fa').note, /۵۰٪/);
+  assert.doesNotMatch(discountSuggestion(0, null, 'fa').note, /[A-Za-z]/);
+});
+
+test('i18n: Persian digits typed into prompts parse as numbers', () => {
+  assert.equal(parseLocalizedNumber('۱۲'), 12);
+  assert.equal(parseLocalizedNumber('۲٫۵'), 2.5);
+  assert.equal(parseLocalizedNumber('١٢'), 12);
+  assert.equal(parseLocalizedNumber('1,234'), 1234);
+  assert.ok(Number.isNaN(parseLocalizedNumber('')));
+  assert.ok(Number.isNaN(parseLocalizedNumber('abc')));
+});
+
+test('i18n: translate fills placeholders and falls back safely', () => {
+  assert.equal(translate('fa', 'unitsCount', { n: '۳' }), '۳ واحد');
+  assert.equal(translate('xx', 'wasteH'), 'Waste log');
+  assert.equal(translate('fa', 'no-such-key'), 'no-such-key');
+});
+
+test('i18n: CSV export is language-neutral data and stays injection-safe', () => {
+  const csv = toCsv([{ product: '=2+5', qty: 2, cost: 1.5, expiry: '2026-12-21' }], TODAY);
+  assert.match(csv, /"product","qty","unit_cost"/); // Latin headers are the data format
+  assert.match(csv, /"'=2\+5"/);
+  assert.doesNotMatch(csv, /[۰-۹]/); // no Persian digits leak into data export
+});

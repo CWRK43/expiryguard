@@ -1,5 +1,7 @@
 # ExpiryGuard
 
+**English** · [فارسی](README.fa.md)
+
 **A FEFO expiry queue for small shops.** Track batches by expiry date, see exactly how much money is at risk of waste, and print price/expiry labels — from your phone, offline, with no account.
 
 ![ExpiryGuard preview](preview.svg)
@@ -8,6 +10,7 @@ Small shops lose money quietly: a case of milk at the back of the fridge, bread 
 
 ## Features
 
+- **Bilingual (English / Persian)** — a clear **EN / فارسی** switcher in the header. Persian is fully right-to-left with Persian digits and Jalali display dates; English is left-to-right. On first run a Persian browser language starts in Persian, and your choice is remembered separately from your data, so switching language never touches batches or the waste log. Printable labels and the FEFO checklist follow the chosen language (an expired batch prints «منقضی شده — نفروشید» in Persian). CSV/JSON exports are data, not display, and stay identical in both languages.
 - **FEFO queue** — every batch sorted by expiry date (then received date), so rotation is obvious at a glance.
 - **Status bands with value at risk** — expired, expires today, 1–3 days, 4–7 days, and OK (> 7 days), each with batch count, units, and total value at cost (quantity × unit cost), plus an overall “value at risk” figure for everything expired or expiring within 7 days.
 - **Batch tracking** — product, quantity, unit cost, optional selling price, expiry date, received date (defaults to today), optional location/shelf, and optional barcode/SKU text.
@@ -19,12 +22,12 @@ Small shops lose money quietly: a case of milk at the back of the fridge, bread 
 - **Search & filter** — by product, SKU, or location, and by status band.
 - **Export / import** — full JSON export and import (your backup; imported data is validated entry by entry and unreadable entries are reported, never silently trusted), plus CSV export of batches for spreadsheets (UTF-8, and formula-injection-safe: a product named `=2+5` opens as text, not as a formula).
 - **Currency setting** — use any symbol or code (`$`, `€`, `£`, `USD`, …).
-- **Demo data** — one clearly-labelled button loads sample batches (every product name starts with “Demo:”) so you can try it safely, plus a clear-all button.
+- **Demo data** — one clearly-labelled button loads sample batches (every product name starts with “Demo:”, or “نمونه:” in Persian) so you can try it safely, plus a clear-all button.
 - **Installable & offline** — a PWA: install it to your home screen and it works with no connection after the first load.
 
 ## Privacy
 
-Everything stays on your device. Batches, waste log, and settings are stored only in your browser's `localStorage`. There is no account, no analytics, no tracking, and the app makes **zero third-party requests** — no CDNs, no web fonts, no APIs. The only network traffic is to the site that served the app itself (first load, plus background checks for app updates); a Content-Security-Policy in the page enforces this. Your data leaves the device only if you explicitly export it. Because storage is local, export a JSON backup regularly, especially before clearing browser data or switching phones.
+Everything stays on your device. Batches, waste log, and settings are stored only in your browser's `localStorage` (your language choice is kept under a separate key and is not part of exports). There is no account, no analytics, no tracking, and the app makes **zero third-party requests** — no CDNs, no web fonts, no APIs. The only network traffic is to the site that served the app itself (first load, plus background checks for app updates); a Content-Security-Policy in the page enforces this. Your data leaves the device only if you explicitly export it. Because storage is local, export a JSON backup regularly, especially before clearing browser data or switching phones.
 
 ## Install
 
@@ -52,14 +55,15 @@ Run the logic tests (Node.js, built-in test runner):
 node --test tests/logic.test.js tests/static.test.js
 ```
 
-The pure logic — days-left calculation, status bands, FEFO sorting, value-at-risk, discount suggestions, waste totals, CSV export, label pricing, and validation/normalisation of imported or stored data — lives in `app.js` and is exported for Node so it can be tested without a browser. `tests/static.test.js` additionally guards the install/offline claims: manifest icons exist at their declared sizes, all URLs are subpath-relative, there are no external references, and the deploy workflow ships the whole app shell.
+The pure logic — days-left calculation, status bands, FEFO sorting, value-at-risk, discount suggestions, waste totals, CSV export, label pricing, and validation/normalisation of imported or stored data, plus the English/Persian string tables — lives in `app.js` and is exported for Node so it can be tested without a browser. The tests also guard translation coverage: both languages define identical keys and placeholders, and Persian strings contain no leftover English besides the names ExpiryGuard and FEFO. `tests/static.test.js` additionally guards the install/offline claims: manifest icons exist at their declared sizes, all URLs are subpath-relative, there are no external references, and the deploy workflow ships the whole app shell.
 
 ### Project structure
 
 ```
 index.html            App shell and forms (includes the Content-Security-Policy)
 styles.css            Mobile-first styles + print layout for labels/checklist
-app.js                UI logic + pure, testable expiry logic
+app.js                UI logic + pure, testable expiry logic + EN/FA strings
+README.fa.md          Persian README
 manifest.webmanifest  PWA manifest (relative start_url/scope for subpath hosting)
 sw.js                 Service worker (stale-while-revalidate app shell)
 icon.svg              App icon (calendar + shield)

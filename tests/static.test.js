@@ -104,3 +104,49 @@ test('README claims match the shipped files', () => {
   }
   assert.doesNotMatch(readme, /full-screen/, 'standalone is not full-screen');
 });
+
+test('bilingual UI: language switcher, separate storage key, dynamic lang/dir', () => {
+  const html = read('index.html');
+  const js = read('app.js');
+  const css = read('styles.css');
+  const { STRINGS } = require('../app.js');
+  // Clear EN / فارسی choice in the header.
+  assert.match(html, /id="langEnBtn"[^>]*>EN</);
+  assert.match(html, /id="langFaBtn"[^>]*>فارسی</);
+  assert.match(html, /aria-pressed/);
+  // Every static translation hook points at a real string in both languages.
+  const hooks = [...html.matchAll(/data-i18n(?:-html|-ph|-aria)?="([\w]+)"/g)].map(m => m[1]);
+  assert.ok(hooks.length >= 40, 'static UI is wired for translation');
+  for (const key of hooks) {
+    assert.ok(key in STRINGS.en && key in STRINGS.fa, key + ' translated in both languages');
+  }
+  // Language is stored separately from the data key, detected from the
+  // browser on first run, and drives lang/dir on the document.
+  assert.match(js, /LANG_KEY = 'expiryguard\.lang'/);
+  assert.match(js, /KEY = 'expiryguard\.v1'/);
+  assert.match(js, /detectLang\(storedLang, navigator\.language\)/);
+  assert.match(js, /document\.documentElement\.lang = lang/);
+  assert.match(js, /document\.documentElement\.dir = lang === 'fa' \? 'rtl' : 'ltr'/);
+  assert.match(js, /localStorage\.setItem\(LANG_KEY, lang\)/);
+  // Switching language must not rewrite the stored data.
+  const setLangBody = js.slice(js.indexOf('function setLang'), js.indexOf("$('langEnBtn')"));
+  assert.doesNotMatch(setLangBody, /setItem\(KEY|state\s*=/, 'language switch leaves data untouched');
+  // Real RTL: logical properties, not physical left/right, for layout edges.
+  assert.match(css, /border-inline-start/);
+  assert.match(css, /padding-inline-start/);
+  assert.match(css, /\.checklist th,\.checklist td\{[^}]*text-align:start/);
+  assert.match(css, /\[dir="rtl"\]/);
+});
+
+test('bilingual docs and cache bump: README links the Persian README', () => {
+  const readme = read('README.md');
+  assert.match(readme, /\[فارسی\]\(README\.fa\.md\)/);
+  assert.match(readme, /Persian/i);
+  assert.ok(fs.existsSync(path.join(ROOT, 'README.fa.md')), 'README.fa.md exists');
+  const fa = read('README.fa.md');
+  assert.match(fa, /\[English\]\(README\.md\)/);
+  assert.match(fa, /ExpiryGuard/);
+  assert.match(fa, /نفروشید/);
+  // App shell changed, so the service-worker cache version must move on.
+  assert.doesNotMatch(read('sw.js'), /expiryguard-v2'/);
+});

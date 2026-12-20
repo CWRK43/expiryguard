@@ -3,7 +3,7 @@
    Cached shell is served instantly (offline works), and a fresh copy is
    fetched in the background so deploys actually reach installed users
    instead of the first cached version living forever. */
-const CACHE = 'expiryguard-v2';
+const CACHE = 'expiryguard-v3';
 const CACHE_PREFIX = 'expiryguard-';
 const SHELL = [
   '.',

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14532d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="ExpiryGuard — a FEFO expiry queue for small shops. Track batches by expiry date, see value at risk of waste, and print price and expiry labels. Works offline.">
+<meta id="metaDesc" name="description" content="ExpiryGuard — a FEFO expiry queue for small shops. Track batches by expiry date, see value at risk of waste, and print price and expiry labels. Works offline.">
 <title>ExpiryGuard — FEFO expiry queue for small shops</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,24 +15,30 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#queue">Skip to expiry queue</a>
+<a class="skip" href="#queue" data-i18n="skip">Skip to expiry queue</a>
 <header class="topbar">
   <div class="brand">
     <img src="icon.svg" alt="" width="40" height="40">
     <div>
       <h1>ExpiryGuard</h1>
-      <p>FEFO expiry queue for small shops</p>
+      <p data-i18n="tagline">FEFO expiry queue for small shops</p>
     </div>
   </div>
-  <button id="installBtn" type="button" class="btn btn-light" hidden>Install app</button>
+  <div class="top-actions">
+    <div class="lang-switch" role="group" data-i18n-aria="language" aria-label="Language">
+      <button id="langEnBtn" type="button" class="lang-btn" aria-pressed="true">EN</button>
+      <button id="langFaBtn" type="button" class="lang-btn" aria-pressed="false" lang="fa">فارسی</button>
+    </div>
+    <button id="installBtn" type="button" class="btn btn-light" hidden data-i18n="installApp">Install app</button>
+  </div>
 </header>
 
 <main>
-  <p id="installHint" class="hint" hidden>Tip: use your browser menu (“Install app” / “Add to Home screen”) to install ExpiryGuard for offline use.</p>
-  <p class="lede">Sell <strong>First-Expired, First-Out</strong>. See what expires first, what money is at risk of waste, and print shelf labels — all on this device. Not accounting software.</p>
+  <p id="installHint" class="hint" hidden data-i18n="installHint">Tip: use your browser menu (“Install app” / “Add to Home screen”) to install ExpiryGuard for offline use.</p>
+  <p class="lede" data-i18n-html="lede">Sell <strong>First-Expired, First-Out</strong>. See what expires first, what money is at risk of waste, and print shelf labels — all on this device. Not accounting software.</p>
 
   <section aria-labelledby="summary-h">
-    <h2 id="summary-h">Value at risk</h2>
+    <h2 id="summary-h" data-i18n="summaryH">Value at risk</h2>
     <div id="summary" class="summary"></div>
     <p id="riskTotal" class="risk-total" aria-live="polite"></p>
   </section>
@@ -42,61 +48,61 @@
     <form id="batchForm">
       <input type="hidden" id="f-id">
       <div class="grid">
-        <label>Product *
-          <input id="f-product" required maxlength="120" autocomplete="off" placeholder="e.g. Whole milk 1L">
+        <label><span data-i18n="product">Product *</span>
+          <input id="f-product" required maxlength="120" autocomplete="off" dir="auto" placeholder="e.g. Whole milk 1L" data-i18n-ph="productPh">
         </label>
-        <label>Quantity *
-          <input id="f-qty" required type="number" min="0.001" step="any" inputmode="decimal" placeholder="24">
+        <label><span data-i18n="quantity">Quantity *</span>
+          <input id="f-qty" required type="number" min="0.001" step="any" inputmode="decimal" placeholder="24" data-i18n-ph="qtyPh">
         </label>
-        <label>Unit cost *
-          <input id="f-cost" required type="number" min="0" step="any" inputmode="decimal" placeholder="0.85">
+        <label><span data-i18n="unitCost">Unit cost *</span>
+          <input id="f-cost" required type="number" min="0" step="any" inputmode="decimal" placeholder="0.85" data-i18n-ph="costPh">
         </label>
-        <label>Selling price (optional)
-          <input id="f-price" type="number" min="0" step="any" inputmode="decimal" placeholder="1.49">
+        <label><span data-i18n="sellingPrice">Selling price (optional)</span>
+          <input id="f-price" type="number" min="0" step="any" inputmode="decimal" placeholder="1.49" data-i18n-ph="pricePh">
         </label>
-        <label>Expiry date *
+        <label><span data-i18n="expiryDate">Expiry date *</span>
           <input id="f-expiry" required type="date">
         </label>
-        <label>Received date
+        <label><span data-i18n="receivedDate">Received date</span>
           <input id="f-received" type="date">
         </label>
-        <label>Location / shelf (optional)
-          <input id="f-location" maxlength="60" autocomplete="off" placeholder="Fridge A · shelf 2">
+        <label><span data-i18n="location">Location / shelf (optional)</span>
+          <input id="f-location" maxlength="60" autocomplete="off" dir="auto" placeholder="Fridge A · shelf 2" data-i18n-ph="locationPh">
         </label>
-        <label>Barcode / SKU (optional)
-          <input id="f-sku" maxlength="64" autocomplete="off" placeholder="5012345678900">
+        <label><span data-i18n="sku">Barcode / SKU (optional)</span>
+          <input id="f-sku" maxlength="64" autocomplete="off" dir="auto" placeholder="5012345678900" data-i18n-ph="skuPh">
         </label>
       </div>
       <div class="row">
         <button type="submit" class="btn btn-primary" id="saveBtn">Add batch</button>
-        <button type="button" class="btn" id="cancelEditBtn" hidden>Cancel edit</button>
+        <button type="button" class="btn" id="cancelEditBtn" hidden data-i18n="cancelEdit">Cancel edit</button>
       </div>
       <p id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </section>
 
   <section aria-labelledby="queue-h" id="queue" tabindex="-1">
-    <h2 id="queue-h" tabindex="-1">FEFO queue <span class="muted">(earliest expiry first)</span></h2>
+    <h2 id="queue-h" tabindex="-1"><span data-i18n="queueH">FEFO queue</span> <span class="muted" data-i18n="queueSub">(earliest expiry first)</span></h2>
     <div class="toolbar">
-      <label class="grow">Search
-        <input id="search" type="search" placeholder="Product, SKU, location…" autocomplete="off">
+      <label class="grow"><span data-i18n="search">Search</span>
+        <input id="search" type="search" dir="auto" placeholder="Product, SKU, location…" data-i18n-ph="searchPh" autocomplete="off">
       </label>
-      <label>Status
+      <label><span data-i18n="status">Status</span>
         <select id="statusFilter">
-          <option value="all">All statuses</option>
-          <option value="expired">Expired</option>
-          <option value="today">Expires today</option>
-          <option value="soon3">1–3 days</option>
-          <option value="soon7">4–7 days</option>
-          <option value="ok">OK (&gt; 7 days)</option>
+          <option value="all" data-i18n="statusAll">All statuses</option>
+          <option value="expired" data-i18n="bandExpired">Expired</option>
+          <option value="today" data-i18n="bandToday">Expires today</option>
+          <option value="soon3" data-i18n="bandSoon3">1–3 days</option>
+          <option value="soon7" data-i18n="bandSoon7">4–7 days</option>
+          <option value="ok" data-i18n="bandOk">OK (&gt; 7 days)</option>
         </select>
       </label>
     </div>
     <div class="row wrap">
-      <button type="button" class="btn" id="printLabelsBtn">Print labels for selected</button>
-      <button type="button" class="btn" id="printChecklistBtn">Print FEFO checklist</button>
-      <button type="button" class="btn" id="selectUrgentBtn">Select expiring today–7 days</button>
-      <button type="button" class="btn" id="clearSelectionBtn">Clear label selection</button>
+      <button type="button" class="btn" id="printLabelsBtn" data-i18n="printLabels">Print labels for selected</button>
+      <button type="button" class="btn" id="printChecklistBtn" data-i18n="printChecklist">Print FEFO checklist</button>
+      <button type="button" class="btn" id="selectUrgentBtn" data-i18n="selectUrgent">Select expiring today–7 days</button>
+      <button type="button" class="btn" id="clearSelectionBtn" data-i18n="clearSelection">Clear label selection</button>
     </div>
     <p id="selectionMsg" class="muted" aria-live="polite"></p>
     <div id="batchList"></div>
@@ -104,44 +110,44 @@
   </section>
 
   <section aria-labelledby="waste-h" class="card">
-    <h2 id="waste-h">Waste log</h2>
+    <h2 id="waste-h" data-i18n="wasteH">Waste log</h2>
     <p id="wasteMonth" aria-live="polite"></p>
     <ul id="wasteList" class="waste-list"></ul>
   </section>
 
   <section aria-labelledby="settings-h" class="card">
-    <h2 id="settings-h">Settings &amp; data</h2>
+    <h2 id="settings-h" data-i18n="settingsH">Settings &amp; data</h2>
     <div class="grid">
-      <label>Currency symbol / code
-        <input id="currency" maxlength="8" autocomplete="off" placeholder="$">
+      <label><span data-i18n="currency">Currency symbol / code</span>
+        <input id="currency" maxlength="8" autocomplete="off" dir="auto" placeholder="$" data-i18n-ph="currencyPh">
       </label>
-      <label>Suggested discount — expires today (%)
+      <label><span data-i18n="discToday">Suggested discount — expires today (%)</span>
         <input id="disc-today" type="number" min="0" max="95" step="1">
       </label>
-      <label>Suggested discount — 1–3 days (%)
+      <label><span data-i18n="discSoon3">Suggested discount — 1–3 days (%)</span>
         <input id="disc-soon3" type="number" min="0" max="95" step="1">
       </label>
-      <label>Suggested discount — 4–7 days (%)
+      <label><span data-i18n="discSoon7">Suggested discount — 4–7 days (%)</span>
         <input id="disc-soon7" type="number" min="0" max="95" step="1">
       </label>
     </div>
-    <p class="muted">Discounts are only suggestions to help you decide — check your margins and local rules before reducing prices. Expired food should not be sold.</p>
+    <p class="muted" data-i18n="discountNote">Discounts are only suggestions to help you decide — check your margins and local rules before reducing prices. Expired food should not be sold.</p>
     <div class="row wrap">
-      <button type="button" class="btn" id="saveSettingsBtn">Save settings</button>
-      <button type="button" class="btn" id="exportJsonBtn">Export JSON</button>
-      <button type="button" class="btn" id="exportCsvBtn">Export CSV (batches)</button>
-      <label class="btn file-btn">Import JSON
+      <button type="button" class="btn" id="saveSettingsBtn" data-i18n="saveSettings">Save settings</button>
+      <button type="button" class="btn" id="exportJsonBtn" data-i18n="exportJson">Export JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn" data-i18n="exportCsv">Export CSV (batches)</button>
+      <label class="btn file-btn"><span data-i18n="importJson">Import JSON</span>
         <input id="importFile" type="file" accept="application/json,.json" class="visually-hidden">
       </label>
-      <button type="button" class="btn" id="demoBtn">Load demo data (sample only)</button>
-      <button type="button" class="btn btn-danger" id="clearBtn">Clear all data</button>
+      <button type="button" class="btn" id="demoBtn" data-i18n="demoBtn">Load demo data (sample only)</button>
+      <button type="button" class="btn btn-danger" id="clearBtn" data-i18n="clearBtn">Clear all data</button>
     </div>
     <p id="dataMsg" role="status" aria-live="polite"></p>
-    <p class="muted">Privacy: everything is stored only in this browser (localStorage). No account, no tracking, and no third-party network requests. Export regularly as your backup.</p>
+    <p class="muted" data-i18n="privacyNote">Privacy: everything is stored only in this browser (localStorage). No account, no tracking, and no third-party network requests. Export regularly as your backup.</p>
   </section>
 </main>
 
-<footer><p>ExpiryGuard · Works offline after first load · Your data never leaves this device unless you export it.</p></footer>
+<footer><p data-i18n="footer">ExpiryGuard · Works offline after first load · Your data never leaves this device unless you export it.</p></footer>
 
 <section id="printArea" aria-hidden="true"></section>
 <script src="app.js"></script>
