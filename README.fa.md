@@ -1,5 +1,8 @@
 <div dir="rtl" lang="fa">
 
+
+🌐 **نسخهٔ زنده:** https://cwrk43.github.io/expiryguard/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
+
 # ExpiryGuard
 
 [English](README.md) · **فارسی**

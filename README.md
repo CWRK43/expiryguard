@@ -1,5 +1,8 @@
 # ExpiryGuard
 
+
+🌐 **Live:** https://cwrk43.github.io/expiryguard/ · **All tools & guides:** https://cwrk43.github.io/
+
 **English** · [فارسی](README.fa.md)
 
 **A FEFO expiry queue for small shops.** Track batches by expiry date, see exactly how much money is at risk of waste, and print price/expiry labels — from your phone, offline, with no account.
