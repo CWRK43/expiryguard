@@ -1,1 +1,43 @@
-{"background_color":"#f6f7f4","categories":["business","productivity"],"description":"FEFO expiry queue for small shops: track batches by expiry date, see value at risk of waste, and print price and expiry labels. Works offline.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-maskable-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"id":".","lang":"en","name":"ExpiryGuard","scope":".","short_name":"ExpiryGuard","start_url":".","theme_color":"#14532d"}
+{
+  "background_color": "#f7f5ef",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "description": "FEFO expiry queue for small shops: track batches by expiry date, see value at risk of waste, and print price and expiry labels. Works offline.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": ".",
+  "lang": "en",
+  "name": "ExpiryGuard",
+  "scope": ".",
+  "short_name": "ExpiryGuard",
+  "start_url": ".",
+  "theme_color": "#0b1020"
+}

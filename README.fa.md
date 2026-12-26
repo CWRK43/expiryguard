@@ -1,15 +1,21 @@
 <div dir="rtl" lang="fa">
 
+<div align="center">
 
-🌐 **نسخهٔ زنده:** https://cwrk43.github.io/expiryguard/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
+<img src="preview.svg" alt="پیش‌نمایش ExpiryGuard: صف FEFO با ارزش در معرض ضایعات و برچسب‌های قابل چاپ" width="760">
 
 # ExpiryGuard
 
-[English](README.md) · **فارسی**
+**صف انقضای FEFO برای مغازه‌های کوچک؛ پیگیری بچ‌ها، ارزش در معرض ضایعات و چاپ برچسب — آفلاین و بدون حساب کاربری.**
 
-**صف انقضای FEFO برای مغازه‌های کوچک.** بچ‌ها (دسته‌های کالا) را بر اساس تاریخ انقضا پیگیری کنید، دقیق ببینید چه مبلغی در معرض ضایعات است و برچسب قیمت و انقضا چاپ کنید — از گوشی، آفلاین و بدون حساب کاربری.
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
 
-![پیش‌نمایش ExpiryGuard](preview.svg)
+[نسخهٔ زنده](https://cwrk43.github.io/expiryguard/) · [همهٔ ابزارها و آموزش‌ها](https://cwrk43.github.io/) · [English](README.md)
+
+</div>
 
 مغازه‌های کوچک بی‌سروصدا پول از دست می‌دهند: یک کارتن شیر ته یخچال، نانی که باید دیروز ارزان می‌شد، ماستی که کسی جابه‌جایش نکرده است. ExpiryGuard یک صف ساده نگه می‌دارد — **اول آن‌چه زودتر منقضی می‌شود، اول بیرون می‌رود (FEFO)** — تا بچی که زودتر منقضی می‌شود همیشه همان باشد که اول می‌فروشید، ارزان می‌کنید یا حذف می‌کنید. این ابزار عمداً نرم‌افزار حسابداری نیست: نه فاکتور، نه مالیات، نه حسابداری دوبل. فقط تاریخ‌های انقضا و ارزش وابسته به آن‌ها.
 

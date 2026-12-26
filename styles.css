@@ -80,3 +80,154 @@ section{scroll-margin-top:96px}input,select,button{scroll-margin-top:96px}
   [dir="rtl"] .labels,[dir="rtl"] .checklist{direction:rtl}
   [dir="rtl"] .label .price,[dir="rtl"] .label .exp{unicode-bidi:plaintext}
 }
+
+/* ===== Midnight Atelier modernization (2026-12-26) =====
+   Light warm-paper tool under an ink-navy glass header; amber primary,
+   mint secondary. Print label/checklist rules above are left untouched
+   and re-asserted at the end of this layer. */
+:root{
+  --bg:#f7f5ef; --card:#fff; --ink:#101828; --muted:#475467;
+  --line:rgba(16,24,40,.12); --radius:22px;
+  --ma-amber:#ffb454; --ma-coral:#ff7a59; --ma-mint:#5ee0c0;
+  --ma-navy:#0b1020; --ma-navy2:#131c38;
+  --ma-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 34px -14px rgba(11,16,32,.2);
+}
+body{
+  line-height:1.6;
+  background:
+    radial-gradient(760px 360px at 92% -80px,rgba(255,180,84,.22),transparent 62%),
+    radial-gradient(680px 340px at 2% 140px,rgba(94,224,192,.18),transparent 60%),
+    var(--bg);
+}
+html[lang="fa"] body{font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75}
+.skip{border-radius:0 0 14px 0;font-weight:700;color:var(--ink)}
+.topbar{
+  z-index:20;padding:clamp(.95rem,3vw,1.5rem) max(1rem,calc((100% - 980px)/2));
+  background:
+    radial-gradient(560px 240px at 88% -70px,rgba(255,180,84,.4),transparent 62%),
+    radial-gradient(520px 240px at 4% -60px,rgba(94,224,192,.3),transparent 60%),
+    linear-gradient(120deg,rgba(11,16,32,.96),rgba(19,28,56,.93));
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 14px 34px -18px rgba(11,16,32,.55);
+}
+.brand{gap:1rem;min-width:0}
+.brand img{
+  width:52px;height:52px;padding:6px;border-radius:16px;flex:none;
+  background:linear-gradient(135deg,var(--ma-amber),var(--ma-coral));
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 24px -8px rgba(255,122,89,.65);
+}
+.brand h1{font-size:clamp(1.6rem,4.5vw,2.15rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+html[lang="fa"] .brand h1{letter-spacing:normal}
+.brand p{color:#b9c4e8;opacity:1;font-size:.98rem;margin-top:.25rem}
+.lang-switch{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);padding:4px;gap:4px}
+.lang-btn{border-radius:999px;color:#d6def5;padding:.5rem 1.05rem;transition:background .18s,color .18s,transform .18s}
+.lang-btn:hover{color:#fff;transform:translateY(-1px)}
+.lang-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--ma-amber),var(--ma-coral));color:#201304}
+.lang-btn:focus-visible{outline:3px solid var(--ma-amber);outline-offset:3px}
+main{padding:1.3rem 1rem 1.4rem}
+footer{padding:.8rem 1rem 2.6rem;line-height:1.65}
+h2{font-size:clamp(1.22rem,2.6vw,1.45rem);font-weight:780;letter-spacing:-.015em;margin:1.7rem 0 .9rem}
+html[lang="fa"] h2{letter-spacing:normal}
+.lede{font-size:1.08rem;line-height:1.7;max-width:62ch}
+.hint{
+  background:#fff7e6;border:1px solid #e3b341;border-inline-start:5px solid #b45309;
+  border-radius:16px;padding:.9rem 1.05rem;line-height:1.65;
+}
+.card{
+  border:1px solid var(--line);border-radius:22px;
+  padding:clamp(1.15rem,3vw,1.6rem);margin-top:1.2rem;box-shadow:var(--ma-shadow);
+}
+.card h2{margin-top:0;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
+.grid{gap:1rem}
+label{gap:.45rem;font-size:.94rem;font-weight:650}
+input,select{
+  padding:.8rem 1rem;border:1.5px solid #667085;border-radius:14px;min-height:52px;
+  transition:border-color .18s,box-shadow .18s;
+}
+input:hover,select:hover{border-color:#667085}
+input:focus,select:focus{border-color:#b45309;box-shadow:0 0 0 4px rgba(255,180,84,.35)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{
+  outline:3px solid #b45309;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,255,255,.85);
+}
+.file-btn:focus-within{outline:3px solid #b45309;outline-offset:3px}
+input[type="checkbox"]{accent-color:#b45309}
+.row{gap:.65rem;margin-top:1.05rem}
+.btn{
+  min-height:48px;padding:.7rem 1.3rem;font-weight:700;
+  border:1.5px solid #d0d5dd;background:#fff;color:var(--ink);
+  transition:transform .18s,box-shadow .18s,border-color .18s,background .18s;
+}
+.btn:hover{background:#fff;border-color:#b45309;transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(11,16,32,.35)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--ma-amber),var(--ma-coral));
+  border-color:transparent;color:#201304;box-shadow:0 12px 26px -10px rgba(255,122,89,.75);
+}
+.btn-primary:hover{background:linear-gradient(135deg,var(--ma-amber),var(--ma-coral));filter:saturate(1.08)}
+.btn-light{
+  background:linear-gradient(135deg,var(--ma-amber),var(--ma-coral));
+  border-color:transparent;color:#201304;box-shadow:0 10px 24px -10px rgba(255,122,89,.8);
+}
+.btn-danger{background:#fff1f0;color:#b42318;border-color:#f3b8b3}
+.btn-small{min-height:44px;padding:.5rem 1rem}
+.summary{gap:.85rem}
+.band{
+  border:1px solid var(--line);border-top:6px solid var(--ok);border-radius:20px;
+  padding:1.05rem 1.1rem;box-shadow:var(--ma-shadow);
+  transition:transform .18s,box-shadow .18s;
+}
+.band:hover{transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(11,16,32,.3)}
+.band b{font-size:clamp(1.5rem,3.5vw,1.9rem);font-weight:800;line-height:1.15}
+.band span{font-size:.88rem}
+.risk-total{
+  font-size:1.08rem;margin:1rem 0 0;
+}
+.risk-total:not(:empty){
+  background:rgba(255,180,84,.16);border:1px solid rgba(227,179,65,.6);
+  border-inline-start:5px solid #b45309;border-radius:16px;padding:.85rem 1.05rem;
+}
+.toolbar{gap:.9rem}
+.batch{
+  border:1px solid var(--line);border-inline-start:8px solid var(--ok);
+  border-radius:20px;padding:1.1rem 1.2rem;margin-top:.9rem;box-shadow:var(--ma-shadow);
+  transition:transform .18s,box-shadow .18s;
+}
+.batch:hover{transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(11,16,32,.3)}
+.batch h3{font-size:1.12rem;font-weight:750}
+.pill{padding:.3rem .8rem;font-size:.82rem}
+.meta{line-height:1.65;margin:.55rem 0}
+.suggest{
+  background:#fff7e6;border:1px dashed #b45309;border-radius:14px;
+  padding:.75rem .95rem;line-height:1.6;
+}
+.actions{gap:.6rem;margin-top:.9rem}
+.select-label{min-height:48px}
+.waste-list li{margin:.5rem 0;line-height:1.6}
+#emptyMsg{
+  border:1.5px dashed #d0d5dd;border-radius:20px;padding:2.2rem 1.2rem;text-align:center;
+  background:linear-gradient(180deg,#fffdf7,var(--bg));color:var(--muted);font-size:1.02rem;line-height:1.65;
+}
+@media (max-width:640px){
+  .brand img{width:46px;height:46px}
+  .top-actions{width:100%;justify-content:space-between}
+  main{padding:1.05rem .85rem 1.2rem}
+  .card,.batch,.band{border-radius:18px}
+  .row .btn,.actions .btn{flex:1 1 auto}
+  .batch-head{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  *:hover{transform:none!important}
+}
+/* Print safety: labels/checklist exactly as before, no shell decoration. */
+@media print{
+  body{background:#fff}
+  .topbar,main,footer{display:none!important}
+  #printArea{display:block;color:#000}
+  .band,.batch,.card{box-shadow:none;transform:none}
+}
+
+/* Hidden state must win over .btn/.facts/.card display rules. */
+[hidden]{display:none!important}

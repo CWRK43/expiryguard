@@ -1,13 +1,19 @@
+<div align="center">
+
+<img src="preview.svg" alt="ExpiryGuard preview: FEFO queue with value at risk and printable labels" width="760">
+
 # ExpiryGuard
 
+**A FEFO expiry queue for small shops — track batches, see value at risk, print labels. Offline, no account.**
 
-🌐 **Live:** https://cwrk43.github.io/expiryguard/ · **All tools & guides:** https://cwrk43.github.io/
+![PWA](https://img.shields.io/badge/PWA-installable-0b1020?style=flat-square)
+![Offline](https://img.shields.io/badge/offline-after_first_load-067647?style=flat-square)
+![EN / فارسی](https://img.shields.io/badge/EN_%2F_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-bilingual-b45309?style=flat-square)
+![MIT](https://img.shields.io/badge/license-MIT-475467?style=flat-square)
 
-**English** · [فارسی](README.fa.md)
+[Live app](https://cwrk43.github.io/expiryguard/) · [All tools & guides](https://cwrk43.github.io/) · [فارسی](README.fa.md)
 
-**A FEFO expiry queue for small shops.** Track batches by expiry date, see exactly how much money is at risk of waste, and print price/expiry labels — from your phone, offline, with no account.
-
-![ExpiryGuard preview](preview.svg)
+</div>
 
 Small shops lose money quietly: a case of milk at the back of the fridge, bread that should have been reduced yesterday, yogurt nobody rotated. ExpiryGuard keeps one simple queue — **First-Expired, First-Out** — so the batch that expires soonest is always the one you sell, discount, or remove first. It is deliberately *not* accounting software: no invoices, no tax, no double-entry. Just expiry dates and the value attached to them.
 
